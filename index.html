@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpinForge Arena</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('SW registered'))
+        .catch(err => console.error('SW error:', err));
+    }
+    if ('beforeinstallprompt' in window) {
+      window.addEventListener('beforeinstallprompt', e => {
+        e.prompt();
+      });
+    }
+  </script>
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjkwIiBjeT0iOTAiIHI9IjkwIiBmaWxsPSIjMDBmZjg4Ii8+Cjwvc3ZnPg==">
+</head>
+<body>
+  <canvas id="gameCanvas" width="800" height="600"></canvas>
+  
+  <!-- HUD -->
+  <div class="hud ui-panel">
+    <div class="score" id="playerScore">0</div>
+    <div id="modeDisplay">Menu</div>
+    <div class="score" id="opponentScore">0</div>
+  </div>
+  
+  <!-- Main Menu Panel -->
+  <div id="menuPanel" class="ui-panel" style="top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; display: block;">
+    <h1 style="color: var(--neon-green); text-shadow: 0 0 20px var(--neon-green);">SpinForge Arena</h1>
+    <p>Cyberpunk Table Tennis</p>
+    <button class="btn btn-neon m-2" onclick="Game.startSingle()">Single Player</button>
+    <button class="btn btn-neon m-2" onclick="Game.startMulti()">Multiplayer</button>
+    <button class="btn btn-neon m-2" onclick="Career.load()">Career</button>
+  </div>
+  
+  <script>
+    function Menu_showCareer() {
+      document.getElementById('menuPanel').innerHTML = `
+        <h2>Career Mode</h2>
+        <p>Level ${Career.currentLevel + 1}: ${Career.levels?.career[Career.currentLevel]?.name}</p>
+        <button class="btn btn-neon" onclick="Game.startSingle()">Play Level</button>
+        <button class="btn btn-neon" onclick="document.getElementById('menuPanel').style.display='none'; Game.state='menu';">Back</button>
+      `;
+    }
+    Career.load = async () => {
+      await Career.load();
+      Menu_showCareer();
+    };
+  </script>
+  
+  <!-- Controls Hint -->
+  <div class="swipe-hint">Swipe to hit! Tap to serve.</div>
+  
+<script src="js/utils.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/career.js"></script>
+  <script src="js/multiplayer.js"></script>
+  <script src="js/game.js"></script>
+  </body>
+</html>
